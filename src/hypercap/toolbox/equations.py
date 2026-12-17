@@ -64,7 +64,11 @@ def max_velocity_from_dp_per_m(delta_p_max_pa_per_m, d_m, rho_kg_per_m3, eta_pa_
 
     where ``λ`` is the Nikuradse fully-rough friction factor (Re independent).
     The positive root is computed in closed form,
-    ``v = (-b + sqrt(b^2 + 4·a·Δp/L)) / (2a)``, which is vectorised.
+    ``v = (-b + sqrt(b^2 + 4·a·Δp/L)) / (2a)``, which is vectorised. The
+    mathematically equivalent ``v = 2·Δp/L / (sqrt(b^2 + 4·a·Δp/L) + b)``
+    is used internally because the direct form suffers catastrophic
+    cancellation (and evaluates to exactly ``0``) whenever
+    ``4·a·Δp/L << b^2``, e.g. for very small diameters.
 
     Parameters
     ----------
@@ -108,10 +112,14 @@ def max_velocity_from_dp_per_m(delta_p_max_pa_per_m, d_m, rho_kg_per_m3, eta_pa_
             if abs(a) < 1e-20:
                 return dpL / b if b > 0 else None
 
+            # Positive root of a*v^2 + b*v = dpL, written in the
+            # cancellation-free form (-b + sqrt(disc))/(2a) is equal to
+            # 2*dpL/(sqrt(disc) + b). disc >= b^2 > 0 and dpL > 0, so the
+            # denominator is always positive and v > 0.
             disc = b * b + 4.0 * a * dpL
             if disc < 0:
                 return None
-            v = (-b + math.sqrt(disc)) / (2.0 * a)
+            v = 2.0 * dpL / (math.sqrt(disc) + b)
             return v if v > 0 else None
         except Exception:
             return None
@@ -137,10 +145,11 @@ def max_velocity_from_dp_per_m(delta_p_max_pa_per_m, d_m, rho_kg_per_m3, eta_pa_
         laminar = valid & (np.abs(a) < 1e-20)
         v_lam = np.where(b > 0, dpL_safe / np.where(b > 0, b, 1.0), np.nan)
 
-        # Turbulent: positive root of a*v^2 + b*v - dpL = 0
+        # Turbulent: positive root of a*v^2 + b*v - dpL = 0, in the
+        # cancellation-free form 2*dpL/(sqrt(b^2+4*a*dpL) + b) (the
+        # direct form underflows to exactly 0 for small diameters).
         disc = np.maximum(b * b + 4.0 * a * dpL_safe, 0.0)
-        a_safe = np.where(laminar | (a == 0), 1.0, a)
-        v_quad = (-b + np.sqrt(disc)) / (2.0 * a_safe)
+        v_quad = 2.0 * dpL_safe / (np.sqrt(disc) + b)
         quad_ok = valid & ~laminar & (a != 0) & (v_quad > 0)
         v_quad = np.where(quad_ok, v_quad, np.nan)
 

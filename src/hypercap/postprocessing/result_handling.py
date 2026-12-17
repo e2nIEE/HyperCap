@@ -383,6 +383,11 @@ def _liquid_pipe_capacity(data: dict, cfg, d_m: float) -> float:
     cp_kj = data["cp"] / 1000.0
 
     vel = max_velocity_from_dp_per_m(cfg.MAX_DP_PER_M, d_m, rho, eta, k_mm)
+    if vel is None:
+        # No positive root exists for these inputs. This can legitimately
+        # happen for near-zero (solver-noise) diameters pulled from the
+        # expanded-diameter expression; such a "pipe" transports nothing.
+        return 0.0
     return pipe_capacity_mw(d_m, rho, cp_kj, cfg.thermal.delta_T_K, vel)
 
 
