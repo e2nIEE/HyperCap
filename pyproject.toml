@@ -40,6 +40,7 @@ dependencies = [
     "pandapower == 3.3",
     "pandapipes == 0.13",
     "matplotlib",
+    "seaborn",
     "shapely",
     "pyomo",
     "geopandas",
