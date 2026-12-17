@@ -1,7 +1,8 @@
 # HyperCap
 
 [![CI](https://github.com/e2nIEE/HyperCap/actions/workflows/run_tests_main.yml/badge.svg)](https://github.com/e2nIEE/HyperCap/actions/workflows/run_tests_main.yml)
-[![Docs](https://github.com/e2nIEE/HyperCap/actions/workflows/docs.yml/badge.svg)](https://github.com/e2nIEE/HyperCap/actions/workflows/docs.yml)
+[![Docs build](https://github.com/e2nIEE/HyperCap/actions/workflows/docs.yml/badge.svg)](https://github.com/e2nIEE/HyperCap/actions/workflows/docs.yml)
+[![Docs online](https://img.shields.io/badge/docs-online-brightgreen.svg)](https://e2nIEE.github.io/HyperCap/)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: BSD-3-Clause](https://img.shields.io/badge/License-BSD_3--Clause-blue.svg)](LICENSE)
 
@@ -11,6 +12,8 @@ mixed-integer linear program (MILP), built on
 [Pyomo](https://pyomo.readthedocs.io/),
 [pandapower](https://www.pandapower.org/) and
 [pandapipes](https://pandapipes.readthedocs.io/).
+
+**Documentation:** https://e2nIEE.github.io/HyperCap/
 
 Given one or more pandapower/pandapipes networks, HyperCap selects pipe
 diameters and line cross-sections from technology catalogs, sizes new grid
@@ -34,7 +37,7 @@ default open-source MIP solver stack
 ([SCIP](https://www.scipopt.org/), whose binaries ship with `pyscipopt`).
 Gurobi is optionally supported — install `gurobipy` with a valid license and
 select it via `config.solver.name = "gurobi"` (see the
-[installation docs](doc/source/installation.rst) for details).
+[installation docs](https://e2nIEE.github.io/HyperCap/installation.html) for details).
 
 Individual extras can be installed as needed, e.g. `pip install -e ".[geo]"`.
 
