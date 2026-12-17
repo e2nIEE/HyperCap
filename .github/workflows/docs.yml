@@ -1,0 +1,83 @@
+name: docs
+
+# Sphinx documentation: builds on push to main and manual trigger.
+# The HTML of every run is uploaded as a regular artifact (downloadable
+# from the run page — this works while the repo is private).
+# Publishing to GitHub Pages needs the repo to be public (Pages is a
+# paid feature on private repositories), so the deploy steps are gated
+# on repository visibility: they activate automatically once the repo
+# is made public, no changes needed.
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  docs:
+    name: Build & publish documentation
+    runs-on: ubuntu-latest
+    # NOTE: sphinx executes both tutorial notebooks, incl. real SCIP solves
+    # (scip via executable, scip_direct via pyscipopt) — allow some minutes.
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: "pages"
+      cancel-in-progress: true
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Conda & create docs env with SCIP
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          miniforge-version: "latest"
+          channels: conda-forge
+          auto-activate-base: false
+          use-mamba: true
+          environment-file: .github/environment-ci.yml
+          activate-environment: testenv
+          python-version: "3.11"
+
+      - name: Install project, docs & geo deps
+        shell: bash -l {0}
+        run: |
+          python -m pip install -e ".[docs,geo]"
+
+      - name: Build documentation (sphinx, executes both tutorial notebooks)
+        shell: bash -l {0}
+        run: |
+          cd doc
+          sphinx-build -b html source build/html
+
+      # Always upload plain HTML so the result can be inspected from the
+      # Actions tab even while the repo is private (open docs-html zip).
+      - name: Upload HTML artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: docs-html
+          path: doc/build/html/
+          retention-days: 7
+
+      # ── GitHub Pages deployment (public repos only) ──────────────
+      # Required once per repository: Settings → Pages → Source: GitHub Actions
+      - name: Configure Pages
+        if: github.event.repository.visibility == 'public'
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        if: github.event.repository.visibility == 'public'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: doc/build/html
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        if: github.event.repository.visibility == 'public'
+        uses: actions/deploy-pages@v4

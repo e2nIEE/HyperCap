@@ -1,0 +1,127 @@
+name: toolbox_main
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  # ════════════════════════════════════════════════════════════
+  # Fast tests: unit tier only, no MIP solver needed
+  # (runs on every push and PR)
+  # ════════════════════════════════════════════════════════════
+  fast-tests:
+    name: fast | ${{ matrix.os }} | Python ${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ['3.10', '3.11', '3.12']
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install project & test deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[test]"
+
+      - name: Run fast tests (unit tier, no solver)
+        run: |
+          pytest -vv -n auto --cov=hypercap --cov-report=xml --cov-report=term -m "not slow and not perf"
+
+      - name: Upload coverage report
+        if: always() && runner.os == 'Linux' && matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage.xml
+
+  # ════════════════════════════════════════════════════════════
+  # Slow tests: integration + validation tiers, need SCIP solver
+  # (runs on pushes/PRs to main)
+  # ════════════════════════════════════════════════════════════
+  slow-tests:
+    name: slow | ${{ matrix.os }} | Python ${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ['3.10', '3.11', '3.12']
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # pyscipopt and scip must be installed as a matching, pinned pair
+      - name: Setup Conda & create testenv with IPOPT and SCIP
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          miniforge-version: "latest"
+          channels: conda-forge
+          auto-activate-base: false
+          use-mamba: true
+          environment-file: .github/environment-ci.yml
+          activate-environment: testenv
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install project & test deps
+        shell: bash -l {0}
+        run: |
+          python -m pip install -e ".[test]"
+
+      - name: Verify solver availability
+        shell: bash -l {0}
+        run: |
+          python -c "from pyscipopt import Model; m = Model(); print('PySCIPOpt OK')"
+          python -c "import pyomo.environ as pyo; s = pyo.SolverFactory('scip', solver_io='python'); print(f'Pyomo SCIP: available={s.available()}')"
+
+      - name: Run slow tests (integration + validation tiers)
+        shell: bash -l {0}
+        run: |
+          pytest -vv -n auto -m "slow and not xlarge"
+
+  # ════════════════════════════════════════════════════════════
+  # Xlarge tests: >1000-node use cases, manual trigger only
+  # ════════════════════════════════════════════════════════════
+  xlarge-tests:
+    if: github.event_name == 'workflow_dispatch'
+    name: xlarge | ${{ matrix.os }} | Python ${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python-version: ['3.12']
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Conda & create testenv with IPOPT and SCIP
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          miniforge-version: "latest"
+          channels: conda-forge
+          auto-activate-base: false
+          use-mamba: true
+          environment-file: .github/environment-ci.yml
+          activate-environment: testenv
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install project & test deps
+        shell: bash -l {0}
+        run: |
+          python -m pip install -e ".[test]"
+
+      - name: Run xlarge use cases
+        shell: bash -l {0}
+        run: |
+          pytest -vv -m "xlarge"

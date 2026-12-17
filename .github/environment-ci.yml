@@ -1,0 +1,10 @@
+name: testenv
+channels:
+  - conda-forge
+dependencies:
+  - pip
+  - ipopt
+  - pyscipopt=6.2.1
+  - scip=10.0.*
+  - nbconvert
+  - ipykernel

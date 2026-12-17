@@ -1,0 +1,94 @@
+name: toolbox_perf
+
+on:
+  # Compare every PR against the committed ubuntu baseline
+  pull_request:
+    branches: [ main ]
+  # Manual trigger: re-record the baseline (matrix job records new timings
+  # and prints the JSON to paste into test/perf/baseline_ubuntu.json)
+  workflow_dispatch:
+
+jobs:
+  perf-tests:
+    name: perf | ${{ matrix.os }} | Python ${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python-version: ['3.12']
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Conda & create testenv with IPOPT and SCIP
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          miniforge-version: "latest"
+          channels: conda-forge
+          auto-activate-base: false
+          use-mamba: true
+          environment-file: .github/environment-ci.yml
+          activate-environment: testenv
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install project & test deps
+        shell: bash -l {0}
+        run: |
+          python -m pip install -e ".[test]"
+
+      # Baseline re-recording is a dedicated dispatch-only job so a PR
+      # compare run can never overwrite the committed baseline.
+      - name: Record new baseline (manual dispatch only)
+        if: github.event_name == 'workflow_dispatch'
+        shell: bash -l {0}
+        run: |
+          pytest -v -m "perf" \
+            --benchmark-only \
+            --benchmark-min-rounds=10 \
+            --benchmark-storage=.benchmarks \
+            --benchmark-json=.benchmarks/candidate_baseline.json
+
+      - name: Compare PR against committed baseline
+        if: github.event_name != 'workflow_dispatch'
+        shell: bash -l {0}
+        run: |
+          echo "## Performance comparison vs baseline" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          if [ -f test/perf/baseline_ubuntu.json ]; then
+            pytest -v -m "perf" \
+              --benchmark-only \
+              --benchmark-min-rounds=10 \
+              --benchmark-columns=min,median,ops,rounds \
+              --benchmark-compare=test/perf/baseline_ubuntu.json \
+              --benchmark-compare-fail=min:30% \
+              --benchmark-disable-gc \
+              2>&1 | tee /tmp/perf_output.log
+          else
+            echo "No committed baseline found (test/perf/baseline_ubuntu.json)." | tee /tmp/perf_output.log
+            echo "Recording reference run; trigger 'toolbox_perf' manually once and" | tee -a /tmp/perf_output.log
+            echo "commit the printed JSON to enable PR regression comparison." | tee -a /tmp/perf_output.log
+            pytest -v -m "perf" \
+              --benchmark-only \
+              --benchmark-min-rounds=10 \
+              --benchmark-columns=min,median,ops,rounds \
+              --benchmark-disable-gc \
+              2>&1 | tee -a /tmp/perf_output.log
+          fi
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Show new baseline for manual copy-paste (manual dispatch only)
+        if: github.event_name == 'workflow_dispatch'
+        shell: bash -l {0}
+        run: |
+          echo "## New perf baseline (copy into test/perf/baseline_ubuntu.json and commit)" >> "$GITHUB_STEP_SUMMARY"
+          echo '```json' >> "$GITHUB_STEP_SUMMARY"
+          cat .benchmarks/candidate_baseline.json >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload benchmark artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: perf-benchmark-results
+          path: .benchmarks/

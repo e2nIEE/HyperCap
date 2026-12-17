@@ -1,0 +1,96 @@
+# ══════════════════════════════════════════════════════════════
+# HyperCap — Default-Configuration
+# ══════════════════════════════════════════════════════════════
+
+[general]
+scaling = "none"
+handle_switches = false
+clean_graph = false
+use_default_loadcases = false
+as_dataframe = true
+interconnection = false
+one_ic_constraint = false
+heatpumps = false
+electrolyzer = false
+chp = false
+
+[cost]
+pipe_fixed_eur_per_km = 10000
+pipe_variable_eur_per_m_km = 300000
+pipe_reduction_savings_eur_per_m_km = 0  # deprecated: savings per reduced diameter m and km
+power_line_fixed_eur_per_km = 10000
+power_line_variable_eur_per_mva_km = 3000
+ic_fixed_eur = 500
+ic_variable_eur_per_mw = 20000
+hp_fixed_eur = 4_000
+hp_variable_eur_per_mw = 1_000_000
+ely_fixed_eur = 5_000
+ely_variable_eur_per_mw = 500_000
+chp_fixed_eur = 8_000
+chp_variable_eur_per_mw = 700_000
+trafo_fixed_eur = 10_000               # preliminary default: slack-trafo expansion
+trafo_variable_eur_per_mva = 3_000     # preliminary default: per added MVA
+slack_junction_fixed_eur = 10_000          # preliminary default: ext-grid feed-in expansion
+slack_junction_variable_eur_per_mva = 3_000  # preliminary default: per added MW
+
+[hydraulic]
+min_diameter_m = 0.020          # Minimum pipe diameter [m]
+max_diameter_m = 0.500          # Maximum pipe diameter [m]
+max_flow_velocity_m_per_s = 20  # Maximum flow velocity [m/s]
+mdot_max_kg_per_s = 500.0       # Global mass flow cap [kg/s]
+gravity_m_per_s2 = 9.81         # Gravitational acceleration
+allow_diameter_reduction = false    # deprecated: keep false
+qmax_bridge_margin = 1.10       # Safety margin on bridge-pipe flow bounds
+qmax_eps = 1e-6                 # Regularisation of the flow bound [kg/s]
+slack_junction_loading_max_percent = 100  # Max admissible utilization of the ext-grid feed-in [%]
+
+[hydraulic.liquid]
+rel_press_limit_Pa_per_m = 250  # Max specific pressure drop [Pa/m]
+abs_press_limit_Pa = 50000      # Max absolute pressure drop [Pa]
+M_phi = 200.0                   # Big-M for potential constraints [m head]
+Q_eps_m3_per_s = 1e-6           # Min vol-flow for direction detection
+
+[hydraulic.gas]
+specific_gas_constant_J_per_kgK = 518    # Methane [J/(kg·K)]
+compressibility_factor = 0.95            # Z for natural gas
+p_min_bar = 0.8                          # Min absolute pressure [bar]
+p_max_bar = 4.0                          # Max absolute pressure [bar]
+max_dp2_per_m_bar2 = 0.001              # Max specific Δ(p²) [bar²/m]
+
+[thermal]
+delta_T_K = 30                  # Temperature difference [K]
+heat_pump_cop = 2.5             # Heat pump coefficient of performance
+electrolyzer_eta = 0.70         # Electrolyzer efficiency [-]
+chp_eta_el = 0.40               # CHP electrical efficiency [-]
+chp_eta_th = 0.45               # CHP thermal efficiency [-]
+lhv_h2_J_per_kg = 120e6         # Lower heating value of hydrogen [J/kg]
+lhv_ng_J_per_kg = 46e6          # Lower heating value of natural gas [J/kg]
+
+[electrical]
+voltage_level_kv = 20.0         # Voltage level [kV] (not used at the moment)
+line_loading_max_percent = 100  # Max admissible line utilization [%]
+trafo_loading_max_percent = 100  # Max admissible transformer (slack-bus) utilization [%]
+
+[optimization]
+n_diameter_breakpoints = 6     # Number of discrete diameter options
+h_disag_ub_floor = 1e-6        # Floor for disaggregation variable upper bounds
+diameter_expansion_eps_m = 1e-5  # Min expansion when is_pipe_expanded is active
+
+[optimization.diameter_breakpoints_liquid_m]
+# Explicit list — comment out to use auto-generated
+values = [0.020, 0.025, 0.032, 0.040, 0.050, 0.065, 0.080, 0.100,
+          0.125, 0.150, 0.200, 0.250, 0.300, 0.350, 0.400, 0.500]
+
+[optimization.diameter_breakpoints_gas_m]
+values = [0.020, 0.025, 0.032, 0.040, 0.050, 0.065, 0.080, 0.100,
+          0.125, 0.150, 0.200, 0.250, 0.300, 0.350, 0.400, 0.500]
+
+[solver]
+name = "scip"             # free default; set "gurobi" if a license is available
+io = "python"
+time_limit_s = 300
+mip_gap = 0.03
+threads = 0
+feasibility_tol = 1e-6
+numeric_focus = 1
+tee = true

@@ -1,0 +1,3 @@
+""" 
+Main optimization engine.
+"""

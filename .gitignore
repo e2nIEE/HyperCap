@@ -1,0 +1,71 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+build/
+dist/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# PyCharm
+.idea/
+
+# Eclipse
+.project
+.metadata/
+
+# VS Code
+.vscode/
+
+# JupyterNotebooks
+.ipynb_checkpoints/
+*-checkpoint.ipynb
+
+# pytest / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# pytest-benchmark local runs (CI baselines live in test/perf/)
+.benchmarks/
+
+# Sphinx docs (generated)
+doc/source/_autosummary/
+doc/build/
+
+# Type checkers
+.mypy_cache/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Scratch / personal scripts
+phd.py
+
+# Benchmark artifacts
+*.prof
+*_cumulative.txt
+*_tottime.txt
+doc/benchmark_*.csv
+
+# Generated scenario comparison reports
+scenarios/
+
+# Solver / model output
+*.lp
+
+
+# Log files
+*.log
+
+
+
+# Generated map exports
+graph_folium*.html

@@ -1,0 +1,68 @@
+name: Bug report
+description: Report something that is not working as expected
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: A clear and concise description of the problem.
+      placeholder: What happened, and what did you expect instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Minimal code or a short list of steps to trigger the problem.
+      placeholder: |
+        1. Load the following grids ...
+        2. Call run_full_job with config ...
+        3. Observe the error / wrong result
+      render: python
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: HyperCap version
+      description: Output of `python -c "import hypercap; print(hypercap.__version__)"` (or commit hash for an editable install).
+      placeholder: "0.1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: python
+    attributes:
+      label: Python version
+      placeholder: "3.12"
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment details
+      description: Operating system, solver (SCIP/Gurobi) and any relevant package versions (pandapower, pandapipes, pyomo).
+      render: shell
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error message / logs
+      description: Full traceback or relevant log output. Please enclose in triple backticks.
+      render: shell
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Anything else that might help — example networks, screenshots of plots, links to related issues.
+    validations:
+      required: false

@@ -1,0 +1,1710 @@
+{
+  "directed": true,
+  "multigraph": true,
+  "graph": {},
+  "nodes": [
+    {
+      "p_mw": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "q_mvar": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "vn_kv": 20.0,
+      "type": "slack",
+      "carrier": "power",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        0,
+        0
+      ]
+    },
+    {
+      "p_mw": [
+        -0.9799999999999999,
+        -1.4,
+        -1.8199999999999998
+      ],
+      "q_mvar": [
+        -0.39199999999999996,
+        -0.5599999999999999,
+        -0.728
+      ],
+      "vn_kv": 20.0,
+      "type": "pq",
+      "carrier": "power",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        0,
+        1
+      ]
+    },
+    {
+      "p_mw": [
+        -0.034999999999999996,
+        -0.05,
+        -0.065
+      ],
+      "q_mvar": [
+        -0.014000000000000002,
+        -0.020000000000000004,
+        -0.026000000000000006
+      ],
+      "vn_kv": 20.0,
+      "type": "pq",
+      "carrier": "power",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        0,
+        2
+      ]
+    },
+    {
+      "p_mw": [
+        -0.034999999999999996,
+        -0.05,
+        -0.065
+      ],
+      "q_mvar": [
+        -0.014000000000000002,
+        -0.020000000000000004,
+        -0.026000000000000006
+      ],
+      "vn_kv": 20.0,
+      "type": "pq",
+      "carrier": "power",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        0,
+        3
+      ]
+    },
+    {
+      "p_mw": [
+        -0.034999999999999996,
+        -0.05,
+        -0.065
+      ],
+      "q_mvar": [
+        -0.014000000000000002,
+        -0.020000000000000004,
+        -0.026000000000000006
+      ],
+      "vn_kv": 20.0,
+      "type": "pq",
+      "carrier": "power",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        0,
+        4
+      ]
+    },
+    {
+      "p_mw": [
+        -0.034999999999999996,
+        -0.05,
+        -0.065
+      ],
+      "q_mvar": [
+        -0.014000000000000002,
+        -0.020000000000000004,
+        -0.026000000000000006
+      ],
+      "vn_kv": 20.0,
+      "type": "pq",
+      "carrier": "power",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        0,
+        5
+      ]
+    },
+    {
+      "p_mw": [
+        -0.9799999999999999,
+        -1.4,
+        -1.8199999999999998
+      ],
+      "q_mvar": [
+        -0.39199999999999996,
+        -0.5599999999999999,
+        -0.728
+      ],
+      "vn_kv": 20.0,
+      "type": "pq",
+      "carrier": "power",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        0,
+        6
+      ]
+    },
+    {
+      "p_mw": [
+        -0.034999999999999996,
+        -0.05,
+        -0.065
+      ],
+      "q_mvar": [
+        -0.014000000000000002,
+        -0.020000000000000004,
+        -0.026000000000000006
+      ],
+      "vn_kv": 20.0,
+      "type": "pq",
+      "carrier": "power",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        0,
+        7
+      ]
+    },
+    {
+      "p_mw": [
+        -0.034999999999999996,
+        -0.05,
+        -0.065
+      ],
+      "q_mvar": [
+        -0.014000000000000002,
+        -0.020000000000000004,
+        -0.026000000000000006
+      ],
+      "vn_kv": 20.0,
+      "type": "pq",
+      "carrier": "power",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        0,
+        8
+      ]
+    },
+    {
+      "p_mw": [
+        -0.034999999999999996,
+        -0.05,
+        -0.065
+      ],
+      "q_mvar": [
+        -0.014000000000000002,
+        -0.020000000000000004,
+        -0.026000000000000006
+      ],
+      "vn_kv": 20.0,
+      "type": "pq",
+      "carrier": "power",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        0,
+        9
+      ]
+    },
+    {
+      "p_mw": [
+        -0.034999999999999996,
+        -0.05,
+        -0.065
+      ],
+      "q_mvar": [
+        -0.014000000000000002,
+        -0.020000000000000004,
+        -0.026000000000000006
+      ],
+      "vn_kv": 20.0,
+      "type": "pq",
+      "carrier": "power",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        0,
+        10
+      ]
+    },
+    {
+      "p_mw": [
+        -0.9799999999999999,
+        -1.4,
+        -1.8199999999999998
+      ],
+      "q_mvar": [
+        -0.39199999999999996,
+        -0.5599999999999999,
+        -0.728
+      ],
+      "vn_kv": 20.0,
+      "type": "pq",
+      "carrier": "power",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        0,
+        11
+      ]
+    },
+    {
+      "p_mw": [
+        -0.034999999999999996,
+        -0.05,
+        -0.065
+      ],
+      "q_mvar": [
+        -0.014000000000000002,
+        -0.020000000000000004,
+        -0.026000000000000006
+      ],
+      "vn_kv": 20.0,
+      "type": "pq",
+      "carrier": "power",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        0,
+        12
+      ]
+    },
+    {
+      "p_mw": [
+        -0.034999999999999996,
+        -0.05,
+        -0.065
+      ],
+      "q_mvar": [
+        -0.014000000000000002,
+        -0.020000000000000004,
+        -0.026000000000000006
+      ],
+      "vn_kv": 20.0,
+      "type": "pq",
+      "carrier": "power",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        0,
+        13
+      ]
+    },
+    {
+      "p_mw": [
+        -0.034999999999999996,
+        -0.05,
+        -0.065
+      ],
+      "q_mvar": [
+        -0.014000000000000002,
+        -0.020000000000000004,
+        -0.026000000000000006
+      ],
+      "vn_kv": 20.0,
+      "type": "pq",
+      "carrier": "power",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        0,
+        14
+      ]
+    },
+    {
+      "p_mw": [
+        -0.034999999999999996,
+        -0.05,
+        -0.065
+      ],
+      "q_mvar": [
+        -0.014000000000000002,
+        -0.020000000000000004,
+        -0.026000000000000006
+      ],
+      "vn_kv": 20.0,
+      "type": "pq",
+      "carrier": "power",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        0,
+        15
+      ]
+    },
+    {
+      "p_mw": [
+        -0.9799999999999999,
+        -1.4,
+        -1.8199999999999998
+      ],
+      "q_mvar": [
+        -0.39199999999999996,
+        -0.5599999999999999,
+        -0.728
+      ],
+      "vn_kv": 20.0,
+      "type": "pq",
+      "carrier": "power",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        0,
+        16
+      ]
+    },
+    {
+      "p_mw": [
+        -0.034999999999999996,
+        -0.05,
+        -0.065
+      ],
+      "q_mvar": [
+        -0.014000000000000002,
+        -0.020000000000000004,
+        -0.026000000000000006
+      ],
+      "vn_kv": 20.0,
+      "type": "pq",
+      "carrier": "power",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        0,
+        17
+      ]
+    },
+    {
+      "p_mw": [
+        -0.034999999999999996,
+        -0.05,
+        -0.065
+      ],
+      "q_mvar": [
+        -0.014000000000000002,
+        -0.020000000000000004,
+        -0.026000000000000006
+      ],
+      "vn_kv": 20.0,
+      "type": "pq",
+      "carrier": "power",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        0,
+        18
+      ]
+    },
+    {
+      "p_mw": [
+        -0.034999999999999996,
+        -0.05,
+        -0.065
+      ],
+      "q_mvar": [
+        -0.014000000000000002,
+        -0.020000000000000004,
+        -0.026000000000000006
+      ],
+      "vn_kv": 20.0,
+      "type": "pq",
+      "carrier": "power",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        0,
+        19
+      ]
+    },
+    {
+      "p_mw": [
+        -0.034999999999999996,
+        -0.05,
+        -0.065
+      ],
+      "q_mvar": [
+        -0.014000000000000002,
+        -0.020000000000000004,
+        -0.026000000000000006
+      ],
+      "vn_kv": 20.0,
+      "type": "pq",
+      "carrier": "power",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        0,
+        20
+      ]
+    },
+    {
+      "mdot_kg_per_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pn_bar": 5.0,
+      "tfluid_k": 353.15,
+      "height_m": 0.0,
+      "type": "pq",
+      "carrier": "liquid",
+      "fluid": "water",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        1,
+        0
+      ]
+    },
+    {
+      "mdot_kg_per_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pn_bar": 5.0,
+      "tfluid_k": 353.15,
+      "height_m": 0.0,
+      "type": "pq",
+      "carrier": "liquid",
+      "fluid": "water",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        1,
+        1
+      ]
+    },
+    {
+      "mdot_kg_per_s": [
+        -0.6367076935956697,
+        -0.9095824194223854,
+        -1.182457145249101
+      ],
+      "pn_bar": 5.0,
+      "tfluid_k": 353.15,
+      "height_m": 0.0,
+      "type": "pq",
+      "carrier": "liquid",
+      "fluid": "water",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        1,
+        2
+      ]
+    },
+    {
+      "mdot_kg_per_s": [
+        -0.5428859631305746,
+        -0.7755513759008209,
+        -1.0082167886710671
+      ],
+      "pn_bar": 5.0,
+      "tfluid_k": 353.15,
+      "height_m": 0.0,
+      "type": "pq",
+      "carrier": "liquid",
+      "fluid": "water",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        1,
+        3
+      ]
+    },
+    {
+      "mdot_kg_per_s": [
+        -0.6604074175751871,
+        -0.943439167964553,
+        -1.2264709183539189
+      ],
+      "pn_bar": 5.0,
+      "tfluid_k": 353.15,
+      "height_m": 0.0,
+      "type": "pq",
+      "carrier": "liquid",
+      "fluid": "water",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        1,
+        4
+      ]
+    },
+    {
+      "mdot_kg_per_s": [
+        -0.6152630481366218,
+        -0.8789472116237456,
+        -1.1426313751108692
+      ],
+      "pn_bar": 5.0,
+      "tfluid_k": 353.15,
+      "height_m": 0.0,
+      "type": "pq",
+      "carrier": "liquid",
+      "fluid": "water",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        1,
+        5
+      ]
+    },
+    {
+      "mdot_kg_per_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pn_bar": 5.0,
+      "tfluid_k": 353.15,
+      "height_m": 0.0,
+      "type": "pq",
+      "carrier": "liquid",
+      "fluid": "water",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        1,
+        6
+      ]
+    },
+    {
+      "mdot_kg_per_s": [
+        -0.44636965740854184,
+        -0.6376709391550598,
+        -0.8289722209015777
+      ],
+      "pn_bar": 5.0,
+      "tfluid_k": 353.15,
+      "height_m": 0.0,
+      "type": "pq",
+      "carrier": "liquid",
+      "fluid": "water",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        1,
+        7
+      ]
+    },
+    {
+      "mdot_kg_per_s": [
+        -0.6931742584582916,
+        -0.9902489406547024,
+        -1.2873236228511131
+      ],
+      "pn_bar": 5.0,
+      "tfluid_k": 353.15,
+      "height_m": 0.0,
+      "type": "pq",
+      "carrier": "liquid",
+      "fluid": "water",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        1,
+        8
+      ]
+    },
+    {
+      "mdot_kg_per_s": [
+        -0.6331191165572988,
+        -0.9044558807961411,
+        -1.1757926450349836
+      ],
+      "pn_bar": 5.0,
+      "tfluid_k": 353.15,
+      "height_m": 0.0,
+      "type": "pq",
+      "carrier": "liquid",
+      "fluid": "water",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        1,
+        9
+      ]
+    },
+    {
+      "mdot_kg_per_s": [
+        -0.640098005477547,
+        -0.9144257221107815,
+        -1.188753438744016
+      ],
+      "pn_bar": 5.0,
+      "tfluid_k": 353.15,
+      "height_m": 0.0,
+      "type": "pq",
+      "carrier": "liquid",
+      "fluid": "water",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        1,
+        10
+      ]
+    },
+    {
+      "mdot_kg_per_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pn_bar": 5.0,
+      "tfluid_k": 353.15,
+      "height_m": 0.0,
+      "type": "pq",
+      "carrier": "liquid",
+      "fluid": "water",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        1,
+        11
+      ]
+    },
+    {
+      "mdot_kg_per_s": [
+        -0.45587181714915276,
+        -0.6512454530702183,
+        -0.8466190889912838
+      ],
+      "pn_bar": 5.0,
+      "tfluid_k": 353.15,
+      "height_m": 0.0,
+      "type": "pq",
+      "carrier": "liquid",
+      "fluid": "water",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        1,
+        12
+      ]
+    },
+    {
+      "mdot_kg_per_s": [
+        -0.5461080626107587,
+        -0.7801543751582268,
+        -1.0142006877056948
+      ],
+      "pn_bar": 5.0,
+      "tfluid_k": 353.15,
+      "height_m": 0.0,
+      "type": "pq",
+      "carrier": "liquid",
+      "fluid": "water",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        1,
+        13
+      ]
+    },
+    {
+      "mdot_kg_per_s": [
+        -0.5238234467851227,
+        -0.7483192096930324,
+        -0.9728149726009422
+      ],
+      "pn_bar": 5.0,
+      "tfluid_k": 353.15,
+      "height_m": 0.0,
+      "type": "pq",
+      "carrier": "liquid",
+      "fluid": "water",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        1,
+        14
+      ]
+    },
+    {
+      "mdot_kg_per_s": [
+        -0.6794941968776085,
+        -0.9707059955394407,
+        -1.261917794201273
+      ],
+      "pn_bar": 5.0,
+      "tfluid_k": 353.15,
+      "height_m": 0.0,
+      "type": "pq",
+      "carrier": "liquid",
+      "fluid": "water",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        1,
+        15
+      ]
+    },
+    {
+      "mdot_kg_per_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pn_bar": 5.0,
+      "tfluid_k": 353.15,
+      "height_m": 0.0,
+      "type": "pq",
+      "carrier": "liquid",
+      "fluid": "water",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        1,
+        16
+      ]
+    },
+    {
+      "mdot_kg_per_s": [
+        -0.600282233622586,
+        -0.8575460480322659,
+        -1.1148098624419456
+      ],
+      "pn_bar": 5.0,
+      "tfluid_k": 353.15,
+      "height_m": 0.0,
+      "type": "pq",
+      "carrier": "liquid",
+      "fluid": "water",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        1,
+        17
+      ]
+    },
+    {
+      "mdot_kg_per_s": [
+        -0.6503732517158324,
+        -0.929104645308332,
+        -1.2078360389008316
+      ],
+      "pn_bar": 5.0,
+      "tfluid_k": 353.15,
+      "height_m": 0.0,
+      "type": "pq",
+      "carrier": "liquid",
+      "fluid": "water",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        1,
+        18
+      ]
+    },
+    {
+      "mdot_kg_per_s": [
+        -0.5441559756716527,
+        -0.7773656795309325,
+        -1.0105753833902122
+      ],
+      "pn_bar": 5.0,
+      "tfluid_k": 353.15,
+      "height_m": 0.0,
+      "type": "pq",
+      "carrier": "liquid",
+      "fluid": "water",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        1,
+        19
+      ]
+    },
+    {
+      "mdot_kg_per_s": [
+        -0.48362684209973744,
+        -0.6908954887139107,
+        -0.8981641353280839
+      ],
+      "pn_bar": 5.0,
+      "tfluid_k": 353.15,
+      "height_m": 0.0,
+      "type": "pq",
+      "carrier": "liquid",
+      "fluid": "water",
+      "lat": 0.0,
+      "lon": 0.0,
+      "id": [
+        1,
+        20
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "max_i_ka": 0.362,
+      "length_km": 0.5,
+      "carrier": "power",
+      "type": "power_line",
+      "source": [
+        0,
+        0
+      ],
+      "target": [
+        0,
+        1
+      ],
+      "key": 0
+    },
+    {
+      "max_i_ka": 0.362,
+      "length_km": 0.5,
+      "carrier": "power",
+      "type": "power_line",
+      "source": [
+        0,
+        0
+      ],
+      "target": [
+        0,
+        6
+      ],
+      "key": 5
+    },
+    {
+      "max_i_ka": 0.362,
+      "length_km": 0.5,
+      "carrier": "power",
+      "type": "power_line",
+      "source": [
+        0,
+        0
+      ],
+      "target": [
+        0,
+        11
+      ],
+      "key": 10
+    },
+    {
+      "max_i_ka": 0.362,
+      "length_km": 0.5,
+      "carrier": "power",
+      "type": "power_line",
+      "source": [
+        0,
+        0
+      ],
+      "target": [
+        0,
+        16
+      ],
+      "key": 15
+    },
+    {
+      "max_i_ka": 0.362,
+      "length_km": 0.4,
+      "carrier": "power",
+      "type": "power_line",
+      "source": [
+        0,
+        1
+      ],
+      "target": [
+        0,
+        2
+      ],
+      "key": 1
+    },
+    {
+      "current_capacity_mw": 0.0,
+      "current_capacity_kg_per_s": 0.0,
+      "eta": 3.0,
+      "eta_th": 0.45,
+      "max_capacity_mw": 2.3,
+      "max_capacity_kg_per_s": 55.02392344497607,
+      "carrier": "power to liquid",
+      "fluid": "water",
+      "type": "interconnection",
+      "power_net_idx": 0,
+      "fluid_net_idx": 1,
+      "cp": 4197.026,
+      "lhv": 0.0,
+      "ic_type": "heat_pump",
+      "chp_group": null,
+      "power_sign": -1,
+      "source": [
+        0,
+        1
+      ],
+      "target": [
+        1,
+        0
+      ],
+      "key": 0
+    },
+    {
+      "max_i_ka": 0.362,
+      "length_km": 0.4,
+      "carrier": "power",
+      "type": "power_line",
+      "source": [
+        0,
+        2
+      ],
+      "target": [
+        0,
+        3
+      ],
+      "key": 2
+    },
+    {
+      "max_i_ka": 0.362,
+      "length_km": 0.4,
+      "carrier": "power",
+      "type": "power_line",
+      "source": [
+        0,
+        3
+      ],
+      "target": [
+        0,
+        4
+      ],
+      "key": 3
+    },
+    {
+      "max_i_ka": 0.362,
+      "length_km": 0.4,
+      "carrier": "power",
+      "type": "power_line",
+      "source": [
+        0,
+        4
+      ],
+      "target": [
+        0,
+        5
+      ],
+      "key": 4
+    },
+    {
+      "max_i_ka": 0.362,
+      "length_km": 0.4,
+      "carrier": "power",
+      "type": "power_line",
+      "source": [
+        0,
+        6
+      ],
+      "target": [
+        0,
+        7
+      ],
+      "key": 6
+    },
+    {
+      "current_capacity_mw": 0.0,
+      "current_capacity_kg_per_s": 0.0,
+      "eta": 3.0,
+      "eta_th": 0.45,
+      "max_capacity_mw": 2.3,
+      "max_capacity_kg_per_s": 55.02392344497607,
+      "carrier": "power to liquid",
+      "fluid": "water",
+      "type": "interconnection",
+      "power_net_idx": 0,
+      "fluid_net_idx": 1,
+      "cp": 4197.026,
+      "lhv": 0.0,
+      "ic_type": "heat_pump",
+      "chp_group": null,
+      "power_sign": -1,
+      "source": [
+        0,
+        6
+      ],
+      "target": [
+        1,
+        0
+      ],
+      "key": 1
+    },
+    {
+      "max_i_ka": 0.362,
+      "length_km": 0.4,
+      "carrier": "power",
+      "type": "power_line",
+      "source": [
+        0,
+        7
+      ],
+      "target": [
+        0,
+        8
+      ],
+      "key": 7
+    },
+    {
+      "max_i_ka": 0.362,
+      "length_km": 0.4,
+      "carrier": "power",
+      "type": "power_line",
+      "source": [
+        0,
+        8
+      ],
+      "target": [
+        0,
+        9
+      ],
+      "key": 8
+    },
+    {
+      "max_i_ka": 0.362,
+      "length_km": 0.4,
+      "carrier": "power",
+      "type": "power_line",
+      "source": [
+        0,
+        9
+      ],
+      "target": [
+        0,
+        10
+      ],
+      "key": 9
+    },
+    {
+      "max_i_ka": 0.362,
+      "length_km": 0.4,
+      "carrier": "power",
+      "type": "power_line",
+      "source": [
+        0,
+        11
+      ],
+      "target": [
+        0,
+        12
+      ],
+      "key": 11
+    },
+    {
+      "current_capacity_mw": 0.0,
+      "current_capacity_kg_per_s": 0.0,
+      "eta": 3.0,
+      "eta_th": 0.45,
+      "max_capacity_mw": 2.3,
+      "max_capacity_kg_per_s": 55.02392344497607,
+      "carrier": "power to liquid",
+      "fluid": "water",
+      "type": "interconnection",
+      "power_net_idx": 0,
+      "fluid_net_idx": 1,
+      "cp": 4197.026,
+      "lhv": 0.0,
+      "ic_type": "heat_pump",
+      "chp_group": null,
+      "power_sign": -1,
+      "source": [
+        0,
+        11
+      ],
+      "target": [
+        1,
+        0
+      ],
+      "key": 2
+    },
+    {
+      "max_i_ka": 0.362,
+      "length_km": 0.4,
+      "carrier": "power",
+      "type": "power_line",
+      "source": [
+        0,
+        12
+      ],
+      "target": [
+        0,
+        13
+      ],
+      "key": 12
+    },
+    {
+      "max_i_ka": 0.362,
+      "length_km": 0.4,
+      "carrier": "power",
+      "type": "power_line",
+      "source": [
+        0,
+        13
+      ],
+      "target": [
+        0,
+        14
+      ],
+      "key": 13
+    },
+    {
+      "max_i_ka": 0.362,
+      "length_km": 0.4,
+      "carrier": "power",
+      "type": "power_line",
+      "source": [
+        0,
+        14
+      ],
+      "target": [
+        0,
+        15
+      ],
+      "key": 14
+    },
+    {
+      "max_i_ka": 0.362,
+      "length_km": 0.4,
+      "carrier": "power",
+      "type": "power_line",
+      "source": [
+        0,
+        16
+      ],
+      "target": [
+        0,
+        17
+      ],
+      "key": 16
+    },
+    {
+      "max_i_ka": 0.362,
+      "length_km": 0.4,
+      "carrier": "power",
+      "type": "power_line",
+      "source": [
+        0,
+        17
+      ],
+      "target": [
+        0,
+        18
+      ],
+      "key": 17
+    },
+    {
+      "max_i_ka": 0.362,
+      "length_km": 0.4,
+      "carrier": "power",
+      "type": "power_line",
+      "source": [
+        0,
+        18
+      ],
+      "target": [
+        0,
+        19
+      ],
+      "key": 18
+    },
+    {
+      "max_i_ka": 0.362,
+      "length_km": 0.4,
+      "carrier": "power",
+      "type": "power_line",
+      "source": [
+        0,
+        19
+      ],
+      "target": [
+        0,
+        20
+      ],
+      "key": 19
+    },
+    {
+      "diameter_m": 0.15,
+      "capacity_kg_per_s": 38.52081413127063,
+      "length_km": 0.4,
+      "friction_mm": 0.05,
+      "relative_roughness": 0.0003333333333333334,
+      "carrier": "liquid",
+      "fluid": "water",
+      "type": "liquid_pipe",
+      "rho": 971.6945999999999,
+      "mu": 0.0003533700000000001,
+      "cp": 4197.026,
+      "avg_temp": 353.15,
+      "lhv": 0.0,
+      "source": [
+        1,
+        0
+      ],
+      "target": [
+        1,
+        1
+      ],
+      "key": 0
+    },
+    {
+      "diameter_m": 0.15,
+      "capacity_kg_per_s": 38.52081413127063,
+      "length_km": 0.4,
+      "friction_mm": 0.05,
+      "relative_roughness": 0.0003333333333333334,
+      "carrier": "liquid",
+      "fluid": "water",
+      "type": "liquid_pipe",
+      "rho": 971.6945999999999,
+      "mu": 0.0003533700000000001,
+      "cp": 4197.026,
+      "avg_temp": 353.15,
+      "lhv": 0.0,
+      "source": [
+        1,
+        0
+      ],
+      "target": [
+        1,
+        6
+      ],
+      "key": 5
+    },
+    {
+      "diameter_m": 0.15,
+      "capacity_kg_per_s": 38.52081413127063,
+      "length_km": 0.4,
+      "friction_mm": 0.05,
+      "relative_roughness": 0.0003333333333333334,
+      "carrier": "liquid",
+      "fluid": "water",
+      "type": "liquid_pipe",
+      "rho": 971.6945999999999,
+      "mu": 0.0003533700000000001,
+      "cp": 4197.026,
+      "avg_temp": 353.15,
+      "lhv": 0.0,
+      "source": [
+        1,
+        0
+      ],
+      "target": [
+        1,
+        11
+      ],
+      "key": 10
+    },
+    {
+      "diameter_m": 0.15,
+      "capacity_kg_per_s": 38.52081413127063,
+      "length_km": 0.4,
+      "friction_mm": 0.05,
+      "relative_roughness": 0.0003333333333333334,
+      "carrier": "liquid",
+      "fluid": "water",
+      "type": "liquid_pipe",
+      "rho": 971.6945999999999,
+      "mu": 0.0003533700000000001,
+      "cp": 4197.026,
+      "avg_temp": 353.15,
+      "lhv": 0.0,
+      "source": [
+        1,
+        0
+      ],
+      "target": [
+        1,
+        16
+      ],
+      "key": 15
+    },
+    {
+      "diameter_m": 0.15,
+      "capacity_kg_per_s": 38.52081413127063,
+      "length_km": 0.4,
+      "friction_mm": 0.05,
+      "relative_roughness": 0.0003333333333333334,
+      "carrier": "liquid",
+      "fluid": "water",
+      "type": "liquid_pipe",
+      "rho": 971.6945999999999,
+      "mu": 0.0003533700000000001,
+      "cp": 4197.026,
+      "avg_temp": 353.15,
+      "lhv": 0.0,
+      "source": [
+        1,
+        1
+      ],
+      "target": [
+        1,
+        2
+      ],
+      "key": 1
+    },
+    {
+      "diameter_m": 0.15,
+      "capacity_kg_per_s": 38.52081413127063,
+      "length_km": 0.4,
+      "friction_mm": 0.05,
+      "relative_roughness": 0.0003333333333333334,
+      "carrier": "liquid",
+      "fluid": "water",
+      "type": "liquid_pipe",
+      "rho": 971.6945999999999,
+      "mu": 0.0003533700000000001,
+      "cp": 4197.026,
+      "avg_temp": 353.15,
+      "lhv": 0.0,
+      "source": [
+        1,
+        2
+      ],
+      "target": [
+        1,
+        3
+      ],
+      "key": 2
+    },
+    {
+      "diameter_m": 0.15,
+      "capacity_kg_per_s": 38.52081413127063,
+      "length_km": 0.4,
+      "friction_mm": 0.05,
+      "relative_roughness": 0.0003333333333333334,
+      "carrier": "liquid",
+      "fluid": "water",
+      "type": "liquid_pipe",
+      "rho": 971.6945999999999,
+      "mu": 0.0003533700000000001,
+      "cp": 4197.026,
+      "avg_temp": 353.15,
+      "lhv": 0.0,
+      "source": [
+        1,
+        3
+      ],
+      "target": [
+        1,
+        4
+      ],
+      "key": 3
+    },
+    {
+      "diameter_m": 0.15,
+      "capacity_kg_per_s": 38.52081413127063,
+      "length_km": 0.4,
+      "friction_mm": 0.05,
+      "relative_roughness": 0.0003333333333333334,
+      "carrier": "liquid",
+      "fluid": "water",
+      "type": "liquid_pipe",
+      "rho": 971.6945999999999,
+      "mu": 0.0003533700000000001,
+      "cp": 4197.026,
+      "avg_temp": 353.15,
+      "lhv": 0.0,
+      "source": [
+        1,
+        4
+      ],
+      "target": [
+        1,
+        5
+      ],
+      "key": 4
+    },
+    {
+      "diameter_m": 0.15,
+      "capacity_kg_per_s": 38.52081413127063,
+      "length_km": 0.4,
+      "friction_mm": 0.05,
+      "relative_roughness": 0.0003333333333333334,
+      "carrier": "liquid",
+      "fluid": "water",
+      "type": "liquid_pipe",
+      "rho": 971.6945999999999,
+      "mu": 0.0003533700000000001,
+      "cp": 4197.026,
+      "avg_temp": 353.15,
+      "lhv": 0.0,
+      "source": [
+        1,
+        6
+      ],
+      "target": [
+        1,
+        7
+      ],
+      "key": 6
+    },
+    {
+      "diameter_m": 0.15,
+      "capacity_kg_per_s": 38.52081413127063,
+      "length_km": 0.4,
+      "friction_mm": 0.05,
+      "relative_roughness": 0.0003333333333333334,
+      "carrier": "liquid",
+      "fluid": "water",
+      "type": "liquid_pipe",
+      "rho": 971.6945999999999,
+      "mu": 0.0003533700000000001,
+      "cp": 4197.026,
+      "avg_temp": 353.15,
+      "lhv": 0.0,
+      "source": [
+        1,
+        7
+      ],
+      "target": [
+        1,
+        8
+      ],
+      "key": 7
+    },
+    {
+      "diameter_m": 0.15,
+      "capacity_kg_per_s": 38.52081413127063,
+      "length_km": 0.4,
+      "friction_mm": 0.05,
+      "relative_roughness": 0.0003333333333333334,
+      "carrier": "liquid",
+      "fluid": "water",
+      "type": "liquid_pipe",
+      "rho": 971.6945999999999,
+      "mu": 0.0003533700000000001,
+      "cp": 4197.026,
+      "avg_temp": 353.15,
+      "lhv": 0.0,
+      "source": [
+        1,
+        8
+      ],
+      "target": [
+        1,
+        9
+      ],
+      "key": 8
+    },
+    {
+      "diameter_m": 0.15,
+      "capacity_kg_per_s": 38.52081413127063,
+      "length_km": 0.4,
+      "friction_mm": 0.05,
+      "relative_roughness": 0.0003333333333333334,
+      "carrier": "liquid",
+      "fluid": "water",
+      "type": "liquid_pipe",
+      "rho": 971.6945999999999,
+      "mu": 0.0003533700000000001,
+      "cp": 4197.026,
+      "avg_temp": 353.15,
+      "lhv": 0.0,
+      "source": [
+        1,
+        9
+      ],
+      "target": [
+        1,
+        10
+      ],
+      "key": 9
+    },
+    {
+      "diameter_m": 0.15,
+      "capacity_kg_per_s": 38.52081413127063,
+      "length_km": 0.4,
+      "friction_mm": 0.05,
+      "relative_roughness": 0.0003333333333333334,
+      "carrier": "liquid",
+      "fluid": "water",
+      "type": "liquid_pipe",
+      "rho": 971.6945999999999,
+      "mu": 0.0003533700000000001,
+      "cp": 4197.026,
+      "avg_temp": 353.15,
+      "lhv": 0.0,
+      "source": [
+        1,
+        11
+      ],
+      "target": [
+        1,
+        12
+      ],
+      "key": 11
+    },
+    {
+      "diameter_m": 0.15,
+      "capacity_kg_per_s": 38.52081413127063,
+      "length_km": 0.4,
+      "friction_mm": 0.05,
+      "relative_roughness": 0.0003333333333333334,
+      "carrier": "liquid",
+      "fluid": "water",
+      "type": "liquid_pipe",
+      "rho": 971.6945999999999,
+      "mu": 0.0003533700000000001,
+      "cp": 4197.026,
+      "avg_temp": 353.15,
+      "lhv": 0.0,
+      "source": [
+        1,
+        12
+      ],
+      "target": [
+        1,
+        13
+      ],
+      "key": 12
+    },
+    {
+      "diameter_m": 0.15,
+      "capacity_kg_per_s": 38.52081413127063,
+      "length_km": 0.4,
+      "friction_mm": 0.05,
+      "relative_roughness": 0.0003333333333333334,
+      "carrier": "liquid",
+      "fluid": "water",
+      "type": "liquid_pipe",
+      "rho": 971.6945999999999,
+      "mu": 0.0003533700000000001,
+      "cp": 4197.026,
+      "avg_temp": 353.15,
+      "lhv": 0.0,
+      "source": [
+        1,
+        13
+      ],
+      "target": [
+        1,
+        14
+      ],
+      "key": 13
+    },
+    {
+      "diameter_m": 0.15,
+      "capacity_kg_per_s": 38.52081413127063,
+      "length_km": 0.4,
+      "friction_mm": 0.05,
+      "relative_roughness": 0.0003333333333333334,
+      "carrier": "liquid",
+      "fluid": "water",
+      "type": "liquid_pipe",
+      "rho": 971.6945999999999,
+      "mu": 0.0003533700000000001,
+      "cp": 4197.026,
+      "avg_temp": 353.15,
+      "lhv": 0.0,
+      "source": [
+        1,
+        14
+      ],
+      "target": [
+        1,
+        15
+      ],
+      "key": 14
+    },
+    {
+      "diameter_m": 0.15,
+      "capacity_kg_per_s": 38.52081413127063,
+      "length_km": 0.4,
+      "friction_mm": 0.05,
+      "relative_roughness": 0.0003333333333333334,
+      "carrier": "liquid",
+      "fluid": "water",
+      "type": "liquid_pipe",
+      "rho": 971.6945999999999,
+      "mu": 0.0003533700000000001,
+      "cp": 4197.026,
+      "avg_temp": 353.15,
+      "lhv": 0.0,
+      "source": [
+        1,
+        16
+      ],
+      "target": [
+        1,
+        17
+      ],
+      "key": 16
+    },
+    {
+      "diameter_m": 0.15,
+      "capacity_kg_per_s": 38.52081413127063,
+      "length_km": 0.4,
+      "friction_mm": 0.05,
+      "relative_roughness": 0.0003333333333333334,
+      "carrier": "liquid",
+      "fluid": "water",
+      "type": "liquid_pipe",
+      "rho": 971.6945999999999,
+      "mu": 0.0003533700000000001,
+      "cp": 4197.026,
+      "avg_temp": 353.15,
+      "lhv": 0.0,
+      "source": [
+        1,
+        17
+      ],
+      "target": [
+        1,
+        18
+      ],
+      "key": 17
+    },
+    {
+      "diameter_m": 0.15,
+      "capacity_kg_per_s": 38.52081413127063,
+      "length_km": 0.4,
+      "friction_mm": 0.05,
+      "relative_roughness": 0.0003333333333333334,
+      "carrier": "liquid",
+      "fluid": "water",
+      "type": "liquid_pipe",
+      "rho": 971.6945999999999,
+      "mu": 0.0003533700000000001,
+      "cp": 4197.026,
+      "avg_temp": 353.15,
+      "lhv": 0.0,
+      "source": [
+        1,
+        18
+      ],
+      "target": [
+        1,
+        19
+      ],
+      "key": 18
+    },
+    {
+      "diameter_m": 0.15,
+      "capacity_kg_per_s": 38.52081413127063,
+      "length_km": 0.4,
+      "friction_mm": 0.05,
+      "relative_roughness": 0.0003333333333333334,
+      "carrier": "liquid",
+      "fluid": "water",
+      "type": "liquid_pipe",
+      "rho": 971.6945999999999,
+      "mu": 0.0003533700000000001,
+      "cp": 4197.026,
+      "avg_temp": 353.15,
+      "lhv": 0.0,
+      "source": [
+        1,
+        19
+      ],
+      "target": [
+        1,
+        20
+      ],
+      "key": 19
+    }
+  ]
+}

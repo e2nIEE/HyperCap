@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "HyperCap"
+description: >-
+  HyperCap is a multi-energy grid planning toolbox: it computes
+  cost-optimal capacity expansion for coupled electricity, gas and
+  heating networks as a mixed-integer linear program (MILP), built on
+  Pyomo, pandapower and pandapipes.
+authors:
+  - family-names: Hirschmann
+    given-names: Florian
+    email: florian.hirschmann@uni-kassel.de
+  - family-names: Prade
+    given-names: Erik
+    email: erik.prade@uni-kassel.de
+  - family-names: Ritzenhoff
+    given-names: Carl
+    email: carl.ritzenhoff@uni-kassel.de
+version: 0.1.0
+date-released: "2026-12-17"
+license: BSD-3-Clause
+repository-code: "https://github.com/e2nIEE/HyperCap"
+keywords:
+  - energy
+  - grid planning
+  - capacity expansion
+  - MILP
+  - multi-energy
+  - pandapower
+  - pandapipes

@@ -1,0 +1,51 @@
+name: tutorials
+
+# 7 scip-based notebooks, ~20-40 min per run: manual trigger only
+on:
+  workflow_dispatch:
+
+jobs:
+  tutorials:
+    name: Tutorial notebooks
+    runs-on: ubuntu-latest
+    # uncomment this if tutorial failures should NOT fail the workflow
+    # continue-on-error: true
+    # NOTE: 7 scip-based notebooks, ~20-40 min total runtime expected.
+    timeout-minutes: 90
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Conda & create tutorial env
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          miniforge-version: "latest"
+          channels: conda-forge
+          auto-activate-base: false
+          use-mamba: true
+          environment-file: .github/environment-ci.yml
+          activate-environment: testenv
+          python-version: "3.11"
+
+      - name: Install project
+        shell: bash -l {0}
+        run: |
+          python -m pip install -e . --no-deps
+          python -m pip install -e ".[test]" -e ".[geo]"
+
+      - name: Execute tutorial notebooks (nbmake)
+        shell: bash -l {0}
+        run: |
+          python -m pytest --nbmake \
+            --nbmake-timeout=1200 \
+            tutorials/getting_started.ipynb \
+            tutorials/Workflow_Usecases.ipynb \
+            tutorials/Result_Extraction.ipynb \
+            tutorials/gas_capacity_switch.ipynb \
+            tutorials/chp_example.ipynb \
+            tutorials/custom_interconnection_example.ipynb \
+            tutorials/electrolyzer_example.ipynb
+
+      # Excluded from nbmake (each needs extras beyond the scip default env):
+      #   tutorials/live_demo.ipynb     — contextily/osmnx (geo extra)
+      #   tutorials/preprocessing extra notebooks — dhnx + oemof

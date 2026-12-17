@@ -1,0 +1,91 @@
+[general]
+scaling = "none"
+handle_switches = false
+clean_graph = false
+use_default_loadcases = false
+as_dataframe = true
+interconnection = false
+heatpumps = false
+
+[hydraulic]
+min_diameter_m = 0.005
+max_diameter_m = 0.5
+max_flow_velocity_m_per_s = 20.0
+mdot_max_kg_per_s = 500.0
+gravity_m_per_s2 = 9.81
+
+[hydraulic.liquid]
+rel_press_limit_Pa_per_m = 250.0
+abs_press_limit_Pa = 50000.0
+M_phi = 200.0
+Q_eps_m3_per_s = 1e-06
+
+[hydraulic.gas]
+specific_gas_constant_J_per_kgK = 518.0
+compressibility_factor = 0.95
+p_min_bar = 0.8
+p_max_bar = 4.0
+max_dp2_per_m_bar2 = 0.001
+
+[thermal]
+delta_T_K = 30.0
+heat_pump_cop = 2.5
+
+[electrical]
+voltage_level_kv = 20.0
+
+[optimization]
+n_diameter_breakpoints = 16
+
+[optimization.diameter_breakpoints]
+liquid_m = [
+    0.02,
+    0.025,
+    0.032,
+    0.04,
+    0.05,
+    0.065,
+    0.08,
+    0.1,
+    0.125,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.5,
+]
+gas_m = [
+    0.02,
+    0.025,
+    0.032,
+    0.04,
+    0.05,
+    0.065,
+    0.08,
+    0.1,
+    0.125,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.5,
+]
+
+[cost]
+pipe_fixed_eur_per_km = 200000
+pipe_variable_eur_per_m_km = 2000000
+power_line_fixed_eur_per_km = 100000
+power_line_variable_eur_per_mva_km = 15000
+ic_fixed_eur = 300000
+ic_variable_eur_per_mw = 600000
+hp_fixed_eur = 2000
+hp_variable_eur_per_mw = 600000
+
+[solver]
+name = "scip"
+time_limit_s = 120
+mip_gap = 0.01
