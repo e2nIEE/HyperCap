@@ -274,16 +274,66 @@ def run_pyomo_model(job):
 
     job.results["solver_results"] = results
 
+    termination = str(
+        getattr(results.solver.termination_condition, "value",
+                results.solver.termination_condition)
+    )
+
+    # Pyomo (>= 6.10) maps SCIP's "gap limit reached" (and similar limit
+    # exits) to the generic TerminationCondition.other even though a
+    # proven-gap incumbent solution exists. Recover the specific reason
+    # from the solver message so downstream checks treat these runs as
+    # limit exits with a usable solution instead of failures.
+    if termination.split(".")[-1] == "other":
+        msg = _solver_message(results)
+        if msg is not None:
+            msg_l = msg.lower()
+            for reason in (
+                "gap limit reached",
+                "solution limit reached",
+                "memory limit reached",
+            ):
+                if reason in msg_l:
+                    termination = reason
+                    break
+
     job.log(
         f"Pyomo model solved. "
         f"Status: {results.solver.status}, "
-        f"Termination: {results.solver.termination_condition}"
+        f"Termination: {termination}"
     )
 
-    job.store_result("termination_condition", str(results.solver.termination_condition))
+    job.store_result("termination_condition", termination)
     job.store_result("solver_status",         str(results.solver.status))
 
     return job.model, results
+
+
+def _solver_message(results):
+    """Return the solver's termination message, if any.
+
+    Parameters
+    ----------
+    results : pyomo.opt.SolverResults
+        Results object returned by ``solver.solve``.
+
+    Returns
+    -------
+    str or None
+        The termination message, or ``None`` if the results object does
+        not carry one.
+    """
+    for getter in (
+        lambda: results.solver.message,
+        lambda: results["Solver"][0]["Termination message"],
+    ):
+        try:
+            value = getter()
+            if value:
+                return str(value)
+        except (AttributeError, KeyError, IndexError, TypeError, ValueError):
+            continue
+    return None
 
 
 def diagnose_nan_inf(model: pyo.Model) -> None:

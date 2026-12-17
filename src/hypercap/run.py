@@ -24,6 +24,12 @@ _LIMIT_CONDITIONS = {
     "maxEvaluations",
     "userInterrupt",
     "resourceInterrupt",
+    # Specific limit exits recovered from the solver message by
+    # run_pyomo_model when a solver/Pyomo version maps them to the
+    # generic "other" condition (Pyomo >= 6.10 does this for SCIP):
+    "gap limit reached",
+    "solution limit reached",
+    "memory limit reached",
 }
 
 
