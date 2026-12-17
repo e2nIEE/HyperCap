@@ -46,6 +46,12 @@ html_static_path = ['_static']
 html_css_files = ['css/custom.css']
 exclude_patterns = []
 
+# -- nbsphinx options ----------------------------------------------------------
+# Tutorial notebooks run real SCIP solves during the docs build; give each
+# cell plenty of time instead of the 30 s default (a slow notebook would
+# otherwise abort the whole docs build with a timeout error).
+nbsphinx_timeout = 600
+
 # -- Options for HTML output -------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html #options-for-html-output
 

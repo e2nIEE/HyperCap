@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     # NOTE: sphinx executes both tutorial notebooks, incl. real SCIP solves
     # (scip via executable, scip_direct via pyscipopt) — allow some minutes.
-    timeout-minutes: 30
+    timeout-minutes: 60
     permissions:
       contents: read
       pages: write
